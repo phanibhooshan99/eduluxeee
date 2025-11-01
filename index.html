@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+   <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="videos.html">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+   <main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-aos="fade-down"> Online Educational <br><span>Resource platforms</span></h1>
+            
+            <p data-aos="fade-down" data-aos-delay="200">Master in-demand skills with premium courses designed for ambitious learners.</p>
+            
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+                <a href="courses.html" class="btn gold">Start Learning</a>
+                <a href="courses.html" class="btn transparent">Explore Courses</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials">
+        <h1 data-aos="fade-up">Success Stories</h1>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Hear from our successful students and their transformative experiences</p>
+        
+        <div class="testimonials-container">
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Sarah Johnson">
+                    <div class="student-info"><h4>Sarah Johnson</h4><span>Full Stack Developer</span></div>
+                </div>
+                <p class="testimonial-quote">"EduLuxe completely transformed my career! The hands-on projects and expert guidance helped me land my dream job..."</p>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            </div>
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=100&q=80" alt="Michael Chen">
+                    <div class="student-info"><h4>Michael Chen</h4><span>Data Scientist</span></div>
+                </div>
+                <p class="testimonial-quote">"The Data Science course exceeded all my expectations. I went from zero coding experience to landing a $90k job..."</p>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+            <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="testimonial-header">
+                    <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=100&q=80" alt="Emma Rodriguez">
+                    <div class="student-info"><h4>Emma Rodriguez</h4><span>UX Designer</span></div>
+                </div>
+                <p class="testimonial-quote">"Absolutely phenomenal! The UX Design course gave me the skills and confidence to pivot my career..."</p>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            </div>
+        </div>
+    </section>
+</main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800, // Animation duration in milliseconds (e.g., 800ms)
+    once: true      // Whether animation should happen only once - while scrolling down
+  });
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+            const isUserLoggedIn = false;
+
+            if (isUserLoggedIn) { getStartedBtn.classList.add('hidden'); userProfileIcon.classList.remove('hidden'); } else { getStartedBtn.classList.remove('hidden'); userProfileIcon.classList.add('hidden'); }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select the hero section
+            const hero = document.querySelector('.hero');
+            // Select the background image pseudo-element (we'll apply style to the parent)
+            const heroBackground = hero; 
+
+            hero.addEventListener('mousemove', function(e) {
+                // Get the position of the cursor within the hero section
+                const { clientX, clientY } = e;
+                const { offsetWidth, offsetHeight } = hero;
+
+                // Calculate the movement amount
+                const moveX = (clientX / offsetWidth - 0.5) * 40; // The '40' controls the effect strength
+                const moveY = (clientY / offsetHeight - 0.5) * 40;
+
+                // Apply the transform to the pseudo-element via the parent's style
+                // We move the background in the OPPOSITE direction of the cursor
+                heroBackground.style.setProperty('--move-x', -moveX + 'px');
+                heroBackground.style.setProperty('--move-y', -moveY + 'px');
+            });
+        });
+    </script>
+    
+    <style>
+        .hero::before {
+            transform: translate(var(--move-x, 0), var(--move-y, 0));
+        }
+    </style>
+    <script>
+document.getElementById('user-profile-icon').addEventListener('click', function() {
+    if (confirm("Do you want to log out?")) {
+        localStorage.removeItem('isLoggedIn');
+        window.location.href = "login.html";
+    }
+});
+</script>
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const getStartedBtn = document.getElementById('get-started-btn');
+    const userProfileIcon = document.getElementById('user-profile-icon');
+
+    // Check if the user is logged in
+    const isUserLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+    // ✅ Always show the Get Started button
+    getStartedBtn.style.display = 'inline-block';
+
+    // 👤 Only show user icon if logged in
+    if (isUserLoggedIn) {
+        userProfileIcon.style.display = 'inline-block';
+    } else {
+        userProfileIcon.style.display = 'none';
+    }
+
+    // 🚪 Logout on user icon click
+    userProfileIcon.addEventListener('click', function(e) {
+        e.preventDefault();
+        const confirmLogout = confirm("Do you want to log out?");
+        if (confirmLogout) {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = "login.html";
+        }
+    });
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Resources</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+   
+   <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html" class="active">Resources</a>
+            <a href="videos.html">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+
+    <main>
+        <section class="resources">
+            <h2>Resources Library</h2>
+            <p class="section-subtitle">Access premium learning materials curated by experts</p>
+        
+           <div class="resource-cards" data-aos="fade-up">
+    <div class="resource-card">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="Premium E-Books">
+        <div class="card-content">
+            <h3>Premium E-Books</h3>
+            <p>Download high-quality PDFs and e-books on various subjects.</p>
+            <div class="card-footer">
+                <a href="eBooks.html" class="resource-button">Get Access</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="resource-card">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Study Guides">
+        <div class="card-content">
+            <h3>Study Guides</h3>
+            <p>Comprehensive guides and cheat sheets to boost your learning.</p>
+            <div class="card-footer">
+                <a href="downloads/study-guide-pack.zip" class="resource-button" download>Download Now</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="resource-card">
+        <img src="four pic.jpeg" alt="Visual Infographics">
+        <div class="card-content">
+            <h3>Visual Infographics</h3>
+            <p>Beautiful infographics that simplify complex topics.</p>
+            <div class="card-footer">
+                <a href="infographics.html" class="resource-button" target="_blank">View</a>
+            </div>
+        </div>
+    </div>
+</div>
+        </section>
+    </main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init();</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Find the button and the icon using the IDs we added
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+
+            // --- SIMULATION: Is the user logged in? ---
+            // We'll pretend the user is NOT logged in by default.
+            // Later, this can be replaced with real login logic.
+            const isUserLoggedIn = false;
+
+            if (isUserLoggedIn) {
+                // IF LOGGED IN: Hide "Get Started" and show Profile Icon.
+                getStartedBtn.classList.add('hidden');
+                userProfileIcon.classList.remove('hidden');
+            } else {
+                // IF NOT LOGGED IN: Show "Get Started" and hide Profile Icon.
+                getStartedBtn.classList.remove('hidden');
+                userProfileIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+   
+   <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="videos.html">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+
+    <main>
+        <section class="newsletter-section">
+            <div class="newsletter-container" data-aos="fade-up">
+                <div class="newsletter-content">
+                    <h1>Get In Touch</h1>
+                    <p>Have questions? Subscribe to our newsletter or send us an email at support@eduluxe.com.</p>
+                    <form class="signup-form">
+                        <input type="email" placeholder="Enter your email to subscribe">
+                        <button type="submit" class="btn gold" style="width:100%; margin-top: 10px;">Subscribe</button>
+                    </form>
+                    <span class="disclaimer">We'll never share your email. Unsubscribe anytime.</span>
+                </div>
+        
+                <div class="image-collage">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=400&q=80" alt="Open book on a dark surface" class="collage-img">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="Magazine and coffee" class="collage-img">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="Close up of a book page" class="collage-img-large">
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init();</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Find the button and the icon using the IDs we added
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+
+            // --- SIMULATION: Is the user logged in? ---
+            // We'll pretend the user is NOT logged in by default.
+            // Later, this can be replaced with real login logic.
+            const isUserLoggedIn = false;
+
+            if (isUserLoggedIn) {
+                // IF LOGGED IN: Hide "Get Started" and show Profile Icon.
+                getStartedBtn.classList.add('hidden');
+                userProfileIcon.classList.remove('hidden');
+            } else {
+                // IF NOT LOGGED IN: Show "Get Started" and hide Profile Icon.
+                getStartedBtn.classList.remove('hidden');
+                userProfileIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

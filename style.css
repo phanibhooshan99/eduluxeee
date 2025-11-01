@@ -1,0 +1,2968 @@
+/* Add this to the top of your style.css */
+:root {
+    --gold: #c6a664;
+}
+
+/* Reset */
+/* --- GLOBAL RESPONSIVE SETUP --- */
+
+
+
+/* 1. Fluid Images & Media */
+img, iframe, video {
+    max-width: 100%; 
+    height: auto;    
+    display: block; 
+}
+
+/* 2. Prevent Horizontal Scrolling Overflow */
+body {
+    overflow-x: hidden;
+}
+/* --- MEDIA QUERY: TABLETS & SMALL LAPTOPS (Max Width 992px) --- */
+@media (max-width: 992px) {
+    /* Header: Reduce padding and navigation gap */
+    .header-content {
+        padding: 12px 3%;
+    }
+    nav a {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    
+    /* Hero: Reduce large font sizes */
+    .hero h1 {
+        font-size: 40px;
+    }
+    
+    /* Login/Sign Up: Hide the visual panel (Left Column) */
+    .login-visual-panel {
+        display: none;
+    }
+    .login-form-panel {
+        flex: 1;
+        min-height: 100vh;
+    }
+}
+/* --- MEDIA QUERY: MOBILE PHONES (Max Width 767px) --- */
+@media (max-width: 767px) {
+    
+    /* Global Content Reduction: Make everything stack and shrink slightly */
+    main section {
+        padding: 40px 3%; 
+    }
+    
+    /* Header: Stack logo and hide full navigation (requires a hamburger menu if you want the links accessible) */
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 15px 3%;
+    }
+    nav {
+        /* On a real site, you'd replace this with a toggleable menu */
+        display: none; 
+    }
+    .header-actions {
+        position: absolute; /* Re-position actions to the corner */
+        top: 15px;
+        right: 15px;
+    }
+
+    /* Hero Section */
+    .hero h1 {
+        font-size: 32px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    
+    /* Course Cards and Grids: Force single column display */
+    .premium-cards,
+    .catalog-cards,
+    .quiz-cards-grid {
+        flex-wrap: wrap; /* Allows cards to wrap and stack */
+        gap: 20px;
+    }
+    .premium-card,
+    .catalog-card {
+        width: 100%; /* Make cards full width */
+        max-width: none;
+    }
+    
+    /* Two-Column Stacking */
+    .hub-container,
+    .quiz-container,
+    .dashboard-grid {
+        flex-direction: column; 
+        grid-template-columns: 1fr; /* Forces all columns to stack */
+        gap: 30px;
+    }
+    
+    /* Progress and Motivation Area (Dashboard/Practice) */
+    .progress-items,
+    .motivation-area {
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    /* Testimonials: Ensure text is not too large */
+    .testimonials h1 {
+        font-size: 60px; /* Reduced from 100px */
+    }
+    .testimonial-card {
+        width: 280px; /* Reduce fixed width for better mobile fit */
+    }
+
+    /* Footer Stacking */
+    .footer-content-wrapper {
+        flex-direction: column;
+    }
+    .footer-column {
+        min-width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+
+
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    /* The main header element should only handle global positioning */
+    background-color: transparent; /* Allows particles to be seen */
+    box-shadow: none; /* Removes shadow from the main container */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* NEW: Styles for the content wrapper inside the header (z-index 1 is content, z-index 0 is particles) */
+/* NEW: Styles for the content wrapper inside the header */
+.header-content {
+    position: relative; 
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    /* --- CRUCIAL CHANGE FOR VERTICAL ALIGNMENT --- */
+    align-items: center; 
+    /* ----------------------------------------------- */
+    padding: 15px 5%;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1d1d1d;
+}
+
+nav {
+    display: flex;
+    gap: 15px; /* Reduced gap slightly for button spacing */
+}
+
+nav a {
+    /* Button Shape & Spacing */
+    text-decoration: none;
+    display: flex; /* <-- FIX: This enables vertical and horizontal centering */
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    /* Colors & Text */
+    background-color: #f3f4f6;
+    color: #1d1d1d;
+    font-weight: 500;
+    
+    /* Smooth Transition for hover effects */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* This is what happens when you hover over a button */
+nav a:hover {
+    background-color: #e5e7eb; /* A slightly darker grey on hover */
+    color: #1d1d1d; /* Ensures text color doesn't change on hover unless specified */
+    transform: translateY(-2px); /* A subtle "lift" effect */
+}
+
+/* This is the style for the button of the page you are currently on */
+nav a.active {
+    background-color: #c6a664; /* Your theme's gold color */
+    color: #ffffff; /* White text for the active button */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* Styles for Header Actions (Get Started Button & Profile Icon) */
+/* Styles for Header Actions (Get Started Button & Profile Icon) */
+.header-actions {
+    display: flex;
+    align-items: center; /* <--- ENSURE THIS IS PRESENT */
+    gap: 20px; /* Adjust spacing between button and icon if needed */
+}
+
+.user-profile {
+    font-size: 2.2rem;  /* Makes the icon larger and easier to click */
+    color: #555555;     /* A neutral dark grey color */
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: block; /* Helps with alignment */
+}
+
+.user-profile:hover {
+    color: #c6a664; /* Your theme's gold color on hover */
+}
+
+/* A utility class to completely hide an element */
+.hidden {
+    display: none !important;
+}
+/* You may also have a .btn class here, delete it as well */
+.btn {
+    background-color: #c6a664;
+    border: none;
+    padding: 10px 18px;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none; /* ADD THIS LINE TO REMOVE THE UNDERLINE */
+}
+
+.btn:hover {
+    background-color: #a6894d;
+}
+
+/* Hero Section */
+.hero {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden; /* ADD THIS: Prevents the background from moving outside the hero area */
+}
+
+/* NEW: This pseudo-element holds the movable background image */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -50px; /* Extra padding for movement */
+    left: -50px;
+    width: calc(100% + 100px);
+    height: calc(100% + 100px);
+    background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    z-index: -1; /* Places it behind the content */
+    transition: transform 0.2s linear; /* Smooths the animation */
+}
+
+/* This is the dark overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #c6a664;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons .btn {
+    margin: 0 10px;
+}
+
+.btn.gold {
+    background-color: #c6a664;
+}
+
+.btn.transparent {
+    background-color: transparent;
+    border: 2px solid #c6a664;
+}
+
+.btn.transparent:hover {
+    background-color: #c6a664;
+    color: #fff;
+}
+/* Premium Learning Experience Section */
+.premium {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.premium h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #1d1d1d;
+}
+
+.premium .section-subtitle {
+    font-size: 16px;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+/* ADD THIS NEW, CORRECTED CODE IN ITS PLACE */
+
+.premium-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;
+    margin-top: 50px; /* ADD THIS LINE */
+}
+.premium-card {
+    background-color: #f8f8f8;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+    width: 320px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.premium-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+.premium-card h3 {
+    padding: 20px 20px 5px;
+    font-size: 20px;
+    color: #1d1d1d;
+}
+
+.premium-card p {
+    padding: 0 20px 15px;
+    color: #555;
+    font-size: 15px;
+}
+
+.premium-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 6px 25px rgba(0,0,0,0.15);
+}
+/* Course Catalog Section */
+.catalog {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #ffffff;
+}
+
+.catalog h2 {
+    font-size: 36px;
+    color: #1d1d1d;
+    margin-bottom: 10px;
+}
+
+.catalog .section-subtitle {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.catalog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.catalog-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.catalog-buttons button.active,
+.catalog-buttons button:hover {
+    background-color: #c6a664;
+    color: #fff;
+}
+
+/* Cards */
+.catalog-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;  /* keeps them side by side */
+}
+
+.catalog-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+    width: 320px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.catalog-card:hover {
+    transform: translateY(-10px);
+}
+
+.catalog-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.course-category {
+    color: #c6a664;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.catalog-card h3 {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #1d1d1d;
+}
+
+.catalog-card p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .catalog-cards {
+        flex-wrap: wrap;
+    }
+
+    .catalog-card {
+        width: 90%;
+        max-width: 400px;
+    }
+}
+/* Card Footer for Price and Enroll Button */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0; /* Adds a subtle separator line */
+}
+
+.course-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1d1d1d;
+}
+
+.enroll-button {
+    background-color: #c6a664;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.enroll-button:hover {
+    background-color: #b39554; /* A slightly darker shade for hover effect */
+}
+
+/* Resources Library Section */
+.resources {
+    text-align: center;
+    padding: 80px 0; /* Adjusted padding for scrolling view */
+    background-color: #f8f9fa;
+    overflow-x: auto; /* IMPORTANT: Allows horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.resources h2 {
+    font-size: 36px;
+    color: #1d1d1d;
+    margin-bottom: 10px;
+}
+
+.resources .section-subtitle {
+    color: #555;
+    margin-bottom: 40px;
+    padding: 0 20px; /* Ensures subtitle has padding */
+}
+
+/* Resource Cards Container */
+.resource-cards {
+    display: flex;
+    flex-wrap: nowrap; /* MODIFIED: Prevents cards from wrapping */
+    gap: 30px;
+    width: max-content; /* ADDED: Ensures container is wide enough for all cards */
+    padding: 0 30px; /* ADDED: Provides spacing at the start and end */
+    margin: 0 auto; /* Helps center the group on wider screens */
+}
+
+/* Individual Resource Card */
+.resource-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #e9ecef;
+    width: 340px;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+    flex-shrink: 0; /* ADDED: Prevents cards from shrinking */
+}
+
+.resource-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+.resource-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.resource-card .card-content {
+    padding: 25px;
+}
+
+.resource-card h3 {
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1d1d1d;
+}
+
+.resource-card p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Footer with Price and Button */
+.resource-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.resource-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.resource-button {
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.resource-button:hover {
+    background-color: #2980b9;
+}
+/* Locate the existing .video-hub style and modify it */
+.video-hub {
+    padding: 80px 20px;
+    background-color: #fafafa;
+    
+    /* 1. Center the text */
+    text-align: center; 
+}
+
+/* Locate the existing .video-hub h2 style and modify it */
+.video-hub h2 {
+    color: #070707; 
+    
+    /* 2. Increase the size of the main heading */
+    font-size: 42px; /* Increased from 36px */
+    margin-bottom: 15px; /* Added spacing */
+}
+
+/* Locate the existing .video-hub .section-subtitle style and modify it */
+.video-hub .section-subtitle {
+    color: #050505; 
+    
+    /* 3. Increase the size of the subtitle */
+    font-size: 20px; /* Increased from 18px */
+    margin-bottom: 40px; /* Ensure space before the main video content */
+    
+    /* Help center the subtitle text block */
+    max-width: 800px; 
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Main two-column container */
+.hub-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Left Column: Video Player */
+.video-player {
+    flex: 1.5;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+
+.video-player img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/ 9;
+    object-fit: cover;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background-color: #c6a664; /* Using the gold color from previous sections */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.play-button svg {
+    margin-left: 5px; /* Optically centers the play icon */
+}
+
+.video-player:hover .play-button {
+    transform: translate(-50%, -50%) scale(1.1);
+    background-color: #b39554;
+}
+
+/* Right Column: Playlist */
+.video-playlist {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.playlist-item,.playlist-item.active {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    border: 1px solid #e9ecef;
+}
+
+.playlist-item:hover {
+    background-color: #fff;
+    box-shadow: 0 5px 5px rgba(0,0,0,0.08);
+    border-color: transparent;
+}
+
+.playlist-item img {
+    width: 80px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.item-details {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #1d1d1d;
+}
+
+.item-details span {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hub-container {
+        flex-direction: column;
+    }
+}
+/* Quiz & Practice Section */
+.quiz-practice {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+}
+
+.quiz-practice h2 {
+    text-align: center;
+    font-size: 36px;
+    color: #1d1d1d;
+    margin-bottom: 10px;
+}
+
+.quiz-practice .section-subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.quiz-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+/* Left Column: Quiz Interface */
+.quiz-interface {
+    flex: 1.5;
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: #fdfaf3;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.quiz-header .question-counter { color: #c6a664; font-weight: 600; }
+.quiz-header .timer { color: #555; }
+.question-text { font-size: 18px; color: #1d1d1d; margin-bottom: 25px; }
+
+.answer-options { display: flex; flex-direction: column; gap: 15px; }
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+.answer-option:hover { background-color: #f9f9f9; border-color: #c6a664; }
+.answer-option.selected { border-color: #c6a664; background-color: #fdfaf3; }
+.option-letter {
+    font-weight: 600;
+    color: #555;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+.answer-option.selected .option-letter { border-color: #c6a664; color: #c6a664; }
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+.btn-secondary {
+    padding: 10px 25px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.btn-primary {
+    padding: 10px 25px;
+    border: none;
+    background: #c6a664;
+    color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Right Column: Practice Stats */
+.practice-stats { flex: 1; display: flex; flex-direction: column; gap: 25px; }
+.stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+.stat-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.stat-header img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+.stat-info h5 { margin: 0 0 4px 0; font-size: 16px; }
+.stat-info p { margin: 0; font-size: 14px; color: #555; }
+
+.progress-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+.progress-bar-container { width: 100%; background: #f0f0f0; border-radius: 10px; height: 8px; }
+.progress-bar { height: 100%; background: #c6a664; border-radius: 10px; }
+
+.metrics-container { display: flex; gap: 20px; }
+.metric-item { flex: 1; text-align: center; }
+.metric-value { font-size: 28px; font-weight: 600; color: #1d1d1d; display: block; }
+.metric-label { font-size: 14px; color: #555; }
+
+.btn-cta {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    background: #c6a664;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.btn-cta:hover { background-color: #b39554; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .quiz-container { flex-direction: column; }
+}
+/* Student Dashboard Section */
+.dashboard {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+}
+.dashboard h2 { text-align: center; font-size: 36px; color: #1d1d1d; margin-bottom: 10px; }
+.dashboard .section-subtitle { text-align: center; color: #555; margin-bottom: 40px; }
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+.card h3 { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #1d1d1d; }
+
+/* Progress Card */
+.progress-items { display: flex; justify-content: space-around; text-align: center; }
+.progress-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    background: conic-gradient(var(--color) calc(var(--progress) * 1%), #ebebeb 0);
+    position: relative;
+}
+.progress-circle.static { background: #E1D6C4; } /* Lighter gold for non-progress circles */
+.progress-circle::before { /* Creates the inner circle effect */
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 50%;
+}
+.progress-value { font-size: 22px; font-weight: 600; color: #1d1d1d; z-index: 1; }
+.progress-label { font-size: 14px; color: #555; }
+
+/* Achievements Card */
+.achievement-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.achievement-item { display: flex; align-items: center; gap: 15px; }
+.achievement-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background-color: #fdfaf3; color: #c6a664;
+    display: flex; justify-content: center; align-items: center; flex-shrink: 0;
+}
+.achievement-details h4 { margin: 0 0 4px; font-size: 16px; }
+.achievement-details p { margin: 0; font-size: 14px; color: #555; }
+
+/* Enrolled Courses Card */
+.course-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 25px; }
+.course-item { display: flex; align-items: center; gap: 15px; }
+.course-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+.course-details { flex-grow: 1; }
+.course-details h4 { margin: 0 0 8px; font-size: 16px; }
+.course-progress { display: flex; align-items: center; gap: 10px; }
+.course-progress span { font-size: 13px; color: #555; white-space: nowrap; }
+.progress-bar-container { flex-grow: 1; height: 8px; background: #f0f0f0; border-radius: 10px; }
+.progress-bar { height: 100%; background: #c6a664; border-radius: 10px; }
+
+/* Deadlines Card */
+.deadline-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; }
+.deadline-item { display: flex; justify-content: space-between; align-items: center; }
+.deadline-details h4 { margin: 0 0 4px; font-size: 16px; }
+.deadline-details p { margin: 0; font-size: 14px; color: #555; }
+.deadline-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background-color: #fdfaf3; color: #c6a664; font-weight: bold;
+    display: flex; justify-content: center; align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+    .progress-items { flex-direction: column; gap: 20px; }
+}
+/* Testimonials Section */
+.testimonials {
+    padding: 80px 0; /* Adjusted padding for horizontal scrolling */
+    background-color: #121212;
+    color: #ffffff;
+    overflow-x: auto; /* IMPORTANT: Allows horizontal scrolling */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.testimonials h1 {
+    text-align: center;
+    font-size: 100px; /* MODIFIED: Increased font size */
+    font-weight: 700; /* MODIFIED: Ensured font is bold */
+    margin-bottom: 15px;
+}
+
+.testimonials .section-subtitle {
+    text-align: center;
+    color: #aaaaaa;
+    margin-bottom: 50px;
+    padding: 0 20px; /* Ensures subtitle has padding */
+}
+
+.testimonials-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap; /* MODIFIED: Prevents cards from wrapping */
+    width: max-content; /* ADDED: Container is wide enough for all cards */
+    padding: 0 30px; /* ADDED: Provides spacing at the start and end of scroll area */
+    margin: 0 auto;
+}
+
+.testimonial-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    padding: 30px;
+    width: 350px; /* MODIFIED: Set a fixed width */
+    flex-shrink: 0; /* ADDED: Prevents cards from shrinking */
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.testimonial-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.student-info span {
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+.testimonial-quote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #dcdcdc;
+    margin-top: 0;
+    margin-bottom: auto; /* Pushes the rating to the bottom */
+    padding-bottom: 20px;
+}
+
+.testimonial-rating {
+    color: #c6a664; /* Gold color for stars */
+}
+
+.testimonial-rating span {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-left: 8px;
+}
+/* Newsletter Section */
+.newsletter-section {
+    padding: 80px 20px;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.newsletter-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Left Column */
+.newsletter-content {
+    flex: 1;
+}
+
+.newsletter-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.newsletter-content p {
+    font-size: 18px;
+    color: #aaaaaa;
+    margin-bottom: 30px;
+    max-width: 400px;
+}
+
+.signup-form input {
+    width: 100%;
+    padding: 18px 20px;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.signup-form input::placeholder {
+    color: #888;
+}
+
+.signup-form input:focus {
+    outline: none;
+    border-color: #c6a664;
+}
+
+.disclaimer {
+    font-size: 14px;
+    color: #888;
+}
+
+/* Right Column: Image Collage */
+.image-collage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.image-collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.collage-img-large {
+    grid-column: span 2; /* Makes this image span both columns */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .newsletter-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .newsletter-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+/* --- Footer Section --- */
+footer {
+    /* The main footer element should only handle background trapping */
+    background-color: transparent; /* Allows particles to be seen */
+    color: #aaaaaa;
+    padding: 0; /* Remove padding from here */
+}
+
+/* NEW: Style the new content wrapper to restore padding and BG */
+.footer-content-wrapper {
+    position: relative;
+    z-index: 1;
+    background-color: #121212; /* Restore dark background */
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px 5% 30px; /* Restore padding on the wrapper */
+    border-bottom: 1px solid #333;
+}
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column h3 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.footer-column h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #aaaaaa;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #c6a664; /* Gold color */
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    font-size: 14px;
+}
+/* This removes the underline from the clickable card wrapper */
+.card-link-wrapper {
+    text-decoration: none;
+}
+
+/* This ensures all text inside the card keeps its original color */
+.card-link-wrapper, .card-link-wrapper h3, .card-link-wrapper p {
+    color: inherit;
+}
+/* This removes the default link underline and blue color from link-wrapped cards */
+.card-link-wrapper {
+    text-decoration: none;
+    color: inherit; /* This makes all text inside the link keep its original color */
+}
+/* ADD THIS CSS TO THE BOTTOM OF YOUR FILE */
+/* --- Empty State Message Style --- */
+.empty-state-message {
+    text-align: center;
+    color: #888;
+    padding: 30px 10px;
+    font-size: 15px;
+}
+
+.empty-state-message a {
+    color: var(--gold); /* Uses the gold color variable */
+    font-weight: 600;
+    text-decoration: none;
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Course Detail Page Styles --- */
+
+/* 1. Hero Section (The top banner) */
+.course-hero {
+    background-color: #1d1d1d; /* Dark background */
+    color: #ffffff;
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.course-hero .category {
+    background-color: #c6a664; /* Gold category tag */
+    color: #ffffff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.course-hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.course-hero p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    opacity: 0.9;
+}
+
+/* 2. Main Content Layout (Two Columns) */
+.course-main-content {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on mobile */
+    gap: 40px;
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.course-details {
+    flex: 2; /* Takes up 2/3 of the space */
+    min-width: 300px;
+}
+
+.course-details h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #1d1d1d;
+}
+
+.course-details p {
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* 3. "What You'll Learn" List */
+.curriculum-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+.curriculum-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: #f8f9fa; /* Light grey background */
+    font-weight: 500;
+}
+
+.curriculum-item-icon {
+    font-size: 20px;
+    color: #c6a664; /* Gold checkmark */
+}
+
+/* 4. Instructor Sidebar Card */
+.instructor-sidebar {
+    flex: 1; /* Takes up 1/3 of the space */
+    min-width: 280px;
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    height: fit-content; /* Important: stops it from stretching */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.instructor-sidebar img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.instructor-sidebar h3 {
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.instructor-sidebar .title {
+    color: #555;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+/* Add this with your other course page styles */
+
+.enroll-btn {
+    display: inline-block;
+    background-color: #c6a664;
+    color: #ffffff;
+    padding: 15px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 15px rgba(198, 166, 100, 0.4);
+}
+
+.enroll-btn:hover {
+    background-color: #b39554;
+    transform: translateY(-2px);
+}
+/* Add this to the bottom of style.css if you don't have it */
+
+/* A utility class to completely hide an element */
+.hidden {
+    display: none !important;
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Resource Detail Page Styles --- */
+.resource-detail {
+    padding: 80px 5%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.resource-detail h1 {
+    font-size: 48px;
+    color: #1d1d1d;
+    margin-bottom: 15px;
+}
+
+.resource-detail p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.resource-detail img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+/* Adds some space above the download button */
+.resource-detail .btn {
+    margin-top: 20px;
+}
+/* ADD THIS TO THE BOTTOM OF style.css */
+
+/* --- Styles for E-Book List on Resource Page --- */
+.resource-item {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.resource-item img {
+    max-width: 300px; /* Limits the image size */
+    margin-bottom: 20px;
+}
+
+.resource-item h3 {
+    font-size: 24px;
+    color: #1d1d1d;
+    margin-bottom: 10px;
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- eBooks List Section --- */
+.ebooks-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ebooks-section h1 {
+    font-size: 42px;
+    color: var(--dark-blue); /* Using your defined dark blue */
+    margin-bottom: 20px;
+}
+
+.ebooks-section p.subtitle {
+    font-size: 18px;
+    color: var(--grey-text); /* Using your defined grey text */
+    margin-bottom: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ebooks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center; /* Center grid items if not filling full width */
+}
+
+.ebook-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    overflow: hidden; /* Ensures image corners are rounded */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ebook-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.ebook-card img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistent card appearance */
+    object-fit: cover; /* Covers the area without distorting aspect ratio */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.ebook-card-content {
+    padding: 25px;
+    text-align: left;
+    flex-grow: 1; /* Makes content area take up available space */
+    display: flex;
+    flex-direction: column;
+}
+
+.ebook-card h3 {
+    font-size: 22px;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.ebook-card .author {
+    font-size: 15px;
+    color: var(--gold); /* Highlight author name with gold */
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.ebook-card .download-btn {
+    display: inline-block;
+    background-color: var(--gold);
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: auto; /* Pushes button to the bottom of the card */
+    align-self: flex-start; /* Aligns button to the left */
+}
+
+.ebook-card .download-btn:hover {
+    background-color: #b39554; /* Darker gold on hover */
+    transform: translateY(-2px);
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Infographics Gallery Section --- */
+.infographics-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.infographics-section h1 {
+    font-size: 42px;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+}
+
+.infographics-section p.subtitle {
+    font-size: 18px;
+    color: var(--grey-text);
+    margin-bottom: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.infographics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.infographic-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.infographic-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.infographic-card img {
+    width: 100%;
+    height: 400px; /* Taller height for infographic aspect ratio */
+    object-fit: cover;
+    object-position: top; /* Shows the top of the infographic */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.infographic-content {
+    padding: 25px;
+}
+
+.infographic-content h3 {
+    font-size: 20px;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+.infographic-content .btn {
+    text-decoration: none; /* Removes underline from <a> tag */
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Infographics Gallery Section --- */
+.infographics-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.infographics-section h1 {
+    font-size: 42px;
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+}
+
+.infographics-section p.subtitle {
+    font-size: 18px;
+    color: var(--grey-text);
+    margin-bottom: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.infographics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.infographic-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.infographic-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.infographic-card img {
+    width: 100%;
+    height: 400px; /* Taller height for infographic aspect ratio */
+    object-fit: cover;
+    object-position: top; /* Shows the top of the infographic */
+    border-bottom: 1px solid #e9ecef;
+}
+
+.infographic-content {
+    padding: 25px;
+}
+
+.infographic-content h3 {
+    font-size: 20px;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+.infographic-content .btn {
+    text-decoration: none; /* Removes underline from <a> tag */
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Interactive Learning Pathway Hero Section --- */
+.hero-interactive {
+    position: relative;
+    height: 90vh;
+    width: 100%;
+    background-color: #121212; /* A deep, dark background */
+    background-image: radial-gradient(circle at 20% 20%, rgba(100, 100, 150, 0.1), transparent 30%),
+                      radial-gradient(circle at 80% 70%, rgba(100, 150, 100, 0.1), transparent 30%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Central text content */
+.hero-content-center {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content-center h1 {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero-content-center h1 span {
+    color: var(--gold);
+}
+
+.hero-content-center p {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* The floating nodes for course categories */
+.pathway-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #aaa;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    z-index: 5;
+}
+
+/* Hover and active animation for the nodes */
+.pathway-node:hover, .pathway-node.active {
+    transform: scale(1.15);
+    background: rgba(198, 166, 100, 0.2); /* Faint gold background */
+    border-color: var(--gold);
+    color: #fff;
+}
+
+/* Positioning for each node (you can adjust these) */
+#node-tech { top: 15%; left: 10%; }
+#node-business { top: 20%; right: 12%; }
+#node-arts { bottom: 15%; left: 20%; }
+#node-science { bottom: 25%; right: 18%; }
+
+/* SVG for the connecting lines */
+.pathway-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to go through the SVG */
+    z-index: 1;
+}
+
+.pathway-line line {
+    stroke: rgba(198, 166, 100, 0.5); /* Gold color for the lines */
+    stroke-width: 1.5;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    transition: stroke-dashoffset 0.5s ease-out; /* Animation for drawing the line */
+} 
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- NEW Sleek & Professional Homepage Styles --- */
+
+/* 1. The Main Hero Section Container */
+.hero-sleek {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Creates a 50/50 split screen */
+    align-items: center;
+    gap: 40px;
+    padding: 60px 5%;
+    background-color: #ffffff;
+    min-height: 80vh;
+}
+
+/* 2. The Left Side (Text Content) */
+.hero-sleek-content h1 {
+    font-family: 'Poppins', 'Segoe UI', sans-serif; /* A more modern font */
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1d1d1d;
+    margin-bottom: 20px;
+}
+
+.hero-sleek-content h1 span {
+    color: #c6a664; /* Your theme's gold color */
+}
+
+.hero-sleek-content p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+/* 3. The Right Side (Image) */
+.hero-sleek-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.hero-sleek-image img {
+    width: 100%;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth zoom effect */
+}
+
+/* Animation: Zoom image slightly on hover */
+.hero-sleek-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Responsive: Stack the columns on smaller screens */
+@media (max-width: 992px) {
+    .hero-sleek {
+        grid-template-columns: 1fr; /* Stack to a single column */
+        text-align: center;
+    }
+    .hero-sleek-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-sleek-image {
+        grid-row: 1; /* Move image to the top on mobile */
+    }
+} 
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- NEW UNACADEMY-INSPIRED STYLES --- */
+
+/* 1. Modern Hero Section ("Crack Your Goal") */
+.hero-ua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 5%;
+    background-color: #f8f9fa; /* Light, clean background */
+    min-height: 70vh;
+}
+
+.hero-ua-content h1 {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2d3748; /* A softer, professional dark blue/grey */
+    margin-bottom: 15px;
+}
+
+.hero-ua-content p.subtitle {
+    font-size: 16px;
+    color: #4a5568;
+    margin-bottom: 30px;
+}
+
+.signup-form-ua {
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.signup-form-ua input {
+    flex-grow: 1;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    font-size: 16px;
+    border-right: none;
+}
+
+.signup-form-ua .btn {
+    border-radius: 0 12px 12px 0;
+    white-space: nowrap; /* Prevents text wrapping */
+}
+
+.hero-ua-image img {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* 2. Goal Selection Section */
+.goal-section {
+    padding: 80px 5%;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.goal-section h2 {
+    font-size: 36px;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.goal-section p.subtitle {
+    color: #00a875; /* The green highlight color */
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.search-bar-ua {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.search-bar-ua i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #718096;
+}
+
+.search-bar-ua input {
+    width: 100%;
+    padding: 18px 20px 18px 50px; /* Add padding for the icon */
+    font-size: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.goal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.goal-card {
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.goal-card-icon {
+    font-size: 2.5rem;
+    color: #00a875; /* Green icon color */
+    margin-bottom: 20px;
+}
+
+.goal-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero-ua {
+        grid-template-columns: 1fr;
+    }
+    .hero-ua-image {
+        display: none; /* Hide image on smaller screens for a cleaner look */
+    }
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+/* Styles for Header Logo */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+.header-logo-container img {
+    height: 35px; /* You can adjust this size if needed */
+    width: auto;
+}
+/* Styles for Header Logo */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+
+.header-logo-container img {
+    height: 35px;
+    width: auto;
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Animated Starfield Background Section --- */
+
+/* --- Premium Section - Vertically Centered Content --- */
+.premium-animated-bg {
+    position: relative;
+    background-color: #141414; /* Dark background color */
+    overflow: hidden;
+    
+    /* NEW: Flexbox to center content vertically */
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; /* Centers content vertically */
+    align-items: center; /* Centers content horizontally (e.g., if content-wrapper has max-width) */
+    
+    /* Set a specific, desirable height for this section */
+    min-height: 70vh; /* Takes up 70% of the viewport height */
+    padding: 60px 5%; /* Apply a moderate padding for spacing */
+}
+
+/* NEW: Ensure content wrapper is above particles */
+.premium-content-wrapper {
+    position: relative;
+    z-index: 1; 
+    text-align: center; /* Ensure all text inside is centered */
+    width: 100%;
+}
+
+/* 2. Update Text Colors for Readability */
+.premium-animated-bg h2 {
+    color: #fcfcfc; /* White heading */
+}
+
+.premium-animated-bg .section-subtitle {
+    color: #aaaaaa; /* Light grey subtitle */
+}
+
+/* ADD THIS to style.css */
+
+/* This will be the container for the new particle animation */
+/* 1. Base Container for All Animated Sections (Header, Premium, Footer) */
+.animated-bg-container {
+    position: relative; /* CRUCIAL: Traps the absolute particle canvas */
+    overflow: hidden; /* Keeps particles inside the section bounds */
+}
+
+/* 2. Particle Canvas Styling (Applies to #header-particles, #premium-particles, etc.) */
+.particles-canvas {
+    position: absolute; /* Renders relative to the .animated-bg-container */
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0; /* Ensures particles are always behind content */
+}
+
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Styles for Centering Content on Animated BG --- */
+.premium-content-wrapper {
+    position: relative; /* Puts content on top of the absolute-positioned background */
+    z-index: 1;         /* Ensures it's layered above the z-index: 0 particles canvas */
+    text-align: center; /* This is the key change that centers your h2 and p tags */
+}
+/* ADD THIS TO THE BOTTOM OF YOUR style.css FILE */
+
+/* --- Text Color Fix for Animated Background Section --- */
+
+/* This targets the main heading inside the animated section */
+
+/* --- START: Motion Graphics Title Animation Styles ---
+    Applies the offset, glowing, stacked text effect
+*/
+.animated-title {
+    font-size: 5vw; 
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin: 0;
+    line-height: 1.1;
+    color: #fff; 
+    display: block; 
+    text-align: center;
+    position: relative; 
+    height: 10vw; /* Add height to contain the absolute spans without collapse */
+    min-height: 120px; /* Min height for small screens */
+}
+
+/* Base style for each word to stack them and allow positioning */
+.animated-title span {
+    display: block; 
+    position: absolute; /* Allows for overlap and precise positioning */
+    width: 100%; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the absolute element */
+    opacity: 0; 
+}
+
+/* Apply the glowing, cyan color and blur effect to the top and bottom words */
+.animated-title span.line-1,
+.animated-title span.line-3 {
+    color: #00ffc8; 
+    text-shadow: 
+        0 0 8px rgba(0, 255, 200, 0.5),
+        0 0 20px rgba(0, 255, 200, 0.7),
+        0 0 40px rgba(0, 255, 200, 0.3);
+}
+
+.animated-title span.line-2 {
+    color: #ddd;
+    text-shadow: none; 
+}
+
+/* Adjust stacking order for a nice overlap look */
+.animated-title span.line-1 { z-index: 3; }
+.animated-title span.line-2 { z-index: 2; }
+.animated-title span.line-3 { z-index: 1; }
+
+/* Desktop size optimization */
+@media (min-width: 768px) {
+    .animated-title {
+        font-size: 80px; 
+        height: 160px; /* Adjust height for large font size */
+    }
+}
+/* --- END: Motion Graphics Title Animation Styles --- */
+/* --- Quiz Selection Bar Styles (for practice.html) --- */
+.quiz-selection-bar {
+    display: flex;
+    justify-content: center; /* Center the buttons */
+    gap: 15px; /* Spacing between buttons */
+    margin-bottom: 40px; /* Space below the selector and above the quiz content */
+    flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quiz-btn {
+    /* Style inherited from other buttons, but customised */
+    padding: 12px 25px;
+    border: 2px solid #e0e0e0; /* Subtle border */
+    border-radius: 25px; /* Pill shape */
+    background-color: #ffffff; /* White background */
+    color: #1d1d1d; /* Dark text color */
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+/* Hover Effect */
+.quiz-btn:hover {
+    border-color: #c6a664; /* Gold border on hover */
+    background-color: #fdfaf3; /* Very light gold background */
+}
+
+/* Active State (The selected quiz type) */
+.quiz-btn.active {
+    background-color: #c6a664; /* Your theme's gold color */
+    color: #fff; /* White text for active button */
+    border-color: #c6a664;
+    box-shadow: 0 4px 10px rgba(198, 166, 100, 0.3);
+    transform: translateY(-2px); /* Subtle lift */
+}
+
+
+/* --- REVISED QUIZ PAGE STYLES (Sleek Gold & White Theme) --- */
+
+/* Color Palette Variables (Using your original theme variables) */
+/* Assuming --gold is defined as #c6a664 in :root */
+:root {
+    --gold: #c6a664;
+    --dark-text: #1d1d1d;
+    --light-grey-bg: #f8f9fa;
+    --medium-grey: #555;
+    --border-color: #e0e0e0;
+}
+
+/* 1. Header Section */
+.practice-hero-vibrant {
+    /* Changed from vibrant blue to a clean white/light grey */
+    background-color: var(--light-grey-bg);
+    padding: 80px 5%;
+    text-align: center;
+    color: var(--dark-text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+.hero-content-vibrant h1 {
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Highlight the title in gold */
+.hero-content-vibrant h1 i {
+    color: var(--gold);
+    margin-right: 15px;
+}
+
+.hero-content-vibrant p {
+    font-size: 18px;
+    color: var(--medium-grey);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 2. Main Content Container */
+.quizzes-vibrant-main {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+.section-heading-vibrant {
+    font-size: 36px;
+    color: var(--dark-text);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 3. Category Filters (Reusing the look of nav links/buttons) */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.filter-btn {
+    background-color: var(--light-grey-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 8px; /* Slightly softer corners */
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn i {
+    color: var(--gold); /* Gold icon color */
+    margin-right: 8px;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    background-color: #e5e7eb;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Active Filter */
+.filter-btn.active {
+    background-color: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+    box-shadow: 0 4px 10px rgba(198, 166, 100, 0.4);
+    transform: translateY(-2px);
+}
+.filter-btn.active i {
+    color: #fff; /* White icon on gold background */
+}
+
+/* 4. Quiz Cards Grid */
+.quiz-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.quiz-card-vibrant {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.quiz-card-vibrant:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-icon-vibrant {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: var(--gold); /* Gold icon */
+}
+
+.quiz-card-vibrant h3 {
+    font-size: 22px;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+
+.quiz-card-vibrant p {
+    color: var(--medium-grey);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* Difficulty Tags */
+.difficulty {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+.difficulty.easy { background-color: #5cb85c; } /* Green */
+.difficulty.medium { background-color: #f0ad4e; } /* Orange */
+.difficulty.hard { background-color: #d9534f; } /* Red */
+
+/* Start Quiz Button (Reusing the .btn style) */
+.btn-start-quiz {
+    display: inline-block;
+    background-color: var(--gold);
+    color: #ffffff;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(198, 166, 100, 0.4);
+}
+
+.btn-start-quiz:hover {
+    background-color: #b39554;
+    transform: translateY(-1px);
+}
+
+/* 5. Progress and Motivation Area */
+.motivation-area {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.progress-tracker-card, .leaderboard-card {
+    flex: 1;
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.progress-tracker-card h3, .leaderboard-card h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+/* Progress Bar Style */
+.progress-bar-vibrant {
+    width: 100%;
+    height: 12px;
+    background-color: #f0f0f0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    /* Use a gold-to-light-gold gradient */
+    background: linear-gradient(90deg, var(--gold) 0%, #e1d6c4 100%);
+    transition: width 1s ease-in-out;
+}
+
+.progress-tracker-card p {
+    color: var(--dark-text);
+}
+
+/* Leaderboard Style */
+.achievement-list-vibrant {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.achievement-list-vibrant li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f7f7f7;
+    font-size: 16px;
+    color: var(--dark-text);
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-view-leaderboard {
+    display: inline-block;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.btn-view-leaderboard:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .practice-hero-vibrant {
+        padding: 50px 5%;
+    }
+    .hero-content-vibrant h1 {
+        font-size: 32px;
+    }
+    .motivation-area {
+        flex-direction: column;
+    }
+}
+
+
+/* Locate and REVISE this CSS in your style.css file: */
+.practice-hero-vibrant {
+    /* Changed from solid light grey to a subtle gradient */
+    background: linear-gradient(180deg, #070707 0%, #000000 60%, #000000 100%);
+    
+    /* Keep the rest of the styles */
+    padding: 80px 5%;
+    text-align: center;
+    color: var(--dark-text);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+}
+
+
+/* Locate and REVISE this CSS in your style.css file: */
+.practice-hero-vibrant {
+    /* Keep the background gradient subtle, but ensure the section color is dark */
+    background: linear-gradient(180deg, #1e1e1e 0%, #121212 100%); /* Use a dark/black gradient */
+    
+    padding: 80px 5%;
+    text-align: center;
+    
+    /* --- CRUCIAL FIX: Force text color to white/light grey --- */
+    color: #ffffff; /* Sets the default text color to white */
+    /* -------------------------------------------------------- */
+    
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Increase shadow for depth on dark background */
+}
+/* Add this to your main body styles in style.css */
+body {
+    overflow-x: hidden; /* Prevents horizontal scrolling caused by minor overflow */
+}
+
+/* Update the h1 and p tags to explicitly use white/light colors */
+.hero-content-vibrant h1 {
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    
+    /* FIX: Ensure heading is bright white */
+    color: #ffffff; 
+}
+
+.hero-content-vibrant p {
+    font-size: 18px;
+    max-width: 800px;
+    margin: 0 auto;
+    
+    /* FIX: Ensure subtitle is a readable light grey */
+    color: #cccccc; 
+}
+
+/* --- NEW LOGIN PAGE STYLES: Two-Column Interactive Layout --- */
+
+/* Base container for the whole screen */
+.login-page-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f8f8; /* Very light background for contrast */
+}
+
+/* Left Column: Visual/Marketing Side */
+.login-visual-panel {
+    flex: 1; /* Takes up half the space on large screens */
+    background: linear-gradient(135deg, #121212 0%, #333333 100%); /* Dark gradient */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: #fff;
+    text-align: center;
+}
+
+.login-visual-panel h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.login-visual-panel p {
+    font-size: 18px;
+    max-width: 400px;
+    opacity: 0.8;
+}
+
+/* Right Column: Form Side */
+.login-form-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    /* Add subtle background glow */
+    background: radial-gradient(circle at 10% 90%, rgba(198, 166, 100, 0.05), transparent 40%), #ffffff;
+}
+
+/* The actual login card */
+.login-card-interactive {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-out; /* Subtle form entrance animation */
+    z-index: 10;
+    border: 1px solid #e0e0e0;
+}
+
+.login-card-interactive h1 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.login-card-interactive h2 {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-group-interactive {
+    margin-bottom: 25px;
+}
+
+.form-group-interactive label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-text);
+}
+
+.form-group-interactive input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group-interactive input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 166, 100, 0.2);
+    outline: none;
+}
+
+/* Sign In Button (Uses existing .btn styles) */
+.btn-login-interactive {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: var(--gold);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-login-interactive:hover {
+    background-color: #b39554;
+}
+
+.signup-link-interactive {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.signup-link-interactive a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Responsive adjustment: Stack columns on mobile */
+@media (max-width: 768px) {
+    .login-page-container {
+        flex-direction: column;
+    }
+    .login-visual-panel {
+        display: none; /* Hide visual panel on small screens */
+    }
+    .login-form-panel {
+        min-height: 100vh;
+    }
+}
+
+/* Keyframe Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+ /* Locate and REVISE the .login-page-container style: */
+.login-page-container {
+    display: flex;
+    /* CHANGE: Remove min-height: 100vh; to allow the content to dictate height */
+    /* Remove 'min-height: 100vh;' if it was implicitly inherited or set elsewhere. */
+    height: auto; 
+    min-height: 100vh; /* Keep min-height on desktop to align the visual panel */
+    background-color: #f8f8f8; 
+}
+
+/* Locate and REVISE the .login-form-panel style: */
+.login-form-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    
+    /* CRUCIAL FIX: Reduce padding and vertical height consumption on mobile */
+    /* On mobile, we set min-height to less than 100vh to ensure the form fits */
+    /* This rule will only be active on smaller screens, forcing the form panel 
+       to shrink vertically as needed. */
+    min-height: 90vh; /* Keep it high enough to center, but give a little room */
+    padding: 20px; /* Reduce vertical padding on the form container */
+}
+
+
+/* Locate and REVISE the @media (max-width: 768px) section */
+@media (max-width: 768px) {
+    /* ... existing styles for mobile ... */
+    
+    .login-form-panel {
+        /* FIX: On mobile, set height to fit content, allowing it to compress */
+        min-height: auto; 
+        padding-top: 50px; /* Add some space above the form */
+        padding-bottom: 50px; /* Add some space below the form */
+    }
+}
+
+
+/* Locate and REVISE the .login-card-interactive style: */
+.login-card-interactive {
+    /* Reduce vertical padding inside the card */
+    padding: 30px; /* Reduced from 40px */
+    
+    /* Reduce margins/padding of elements inside the form: */
+    /* Example: Reduce h2 margin-bottom from 30px to 20px */
+    /* Example: Reduce form-group margin-bottom from 25px to 20px */
+}
+
+/* EXAMPLE of further optimization (if needed) */
+.login-card-interactive h2 {
+    font-size: 20px;
+    margin-bottom: 20px; /* Reduced space */
+    color: #333;
+}
+
+.form-group-interactive {
+    margin-bottom: 18px; /* Reduced space */
+}
+/* --- SIGN UP PAGE STYLES: Gold Visual Panel --- */
+.signup-visual-panel {
+    flex: 1; 
+    /* NEW: Gold/light background for "New Start" feel */
+    background: linear-gradient(135deg, #fdfaf3 0%, var(--gold) 100%); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: var(--dark-text); /* Dark text on the light/gold background */
+    text-align: center;
+}
+
+.signup-visual-panel h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1d1d1d; /* Ensure dark text */
+}
+
+.signup-visual-panel p {
+    font-size: 18px;
+    max-width: 400px;
+    color: #333; /* Ensure dark text */
+}
+/* Reusing the mobile media query from the login page to hide this panel */
+/* @media (max-width: 768px) { .signup-visual-panel { display: none; } } */
+
+
+
+/* Locate and REVISE the universal login card style (.login-card-interactive) */
+.login-card-interactive {
+    width: 100%;
+    max-width: 420px;
+    /* REDUCE PADDING: Reduced from 40px to 30px */
+    padding: 30px; 
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-out; 
+    z-index: 10;
+    border: 1px solid #e0e0e0;
+}
+
+#user-profile-icon {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+}
+
+.user-profile {
+    display: none; /* Hidden by default */
+    font-size: 1.8rem;
+    color: var(--gold);
+    cursor: pointer;
+}
+/* --- CRITICAL NAVIGATION FIX: Use FLEXBOX for centering on desktop --- */
+nav a {
+    text-decoration: none;
+    display: flex; /* Makes alignment properties work */
+    justify-content: center; /* Centers text horizontally */
+    align-items: center; /* Centers text vertically */
+    
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    /* Colors & Text */
+    background-color: #f3f4f6; /* Light grey background */
+    color: #1d1d1d;
+    font-weight: 500;
+    
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* Active Link Style (Dashboard) */
+nav a.active {
+    background-color: #c6a664; /* Gold color */
+    color: #ffffff; /* White text */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* Student Dashboard Section */
+.dashboard {
+    padding: 80px 20px;
+    background-color: #f8f9fa;
+}
+.dashboard h2 { text-align: center; font-size: 36px; color: #1d1d1d; margin-bottom: 10px; }
+.dashboard .section-subtitle { text-align: center; color: #555; margin-bottom: 40px; }
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    grid-template-rows: auto auto;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+.card h3 { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #1d1d1d; }
+
+/* Progress Card Styling */
+.progress-items { display: flex; justify-content: space-around; text-align: center; }
+.progress-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    /* Renders the 0% progress using the --progress: 0 inline style from HTML */
+    background: conic-gradient(var(--color) calc(var(--progress) * 1%), #ebebeb 0); 
+    position: relative;
+}
+.progress-circle.static { 
+    /* Style for Certificates and Study Hours */
+    background: none; 
+    border: 3px solid #E1D6C4; /* Light gold/beige border for static circles */
+} 
+.progress-circle::before { 
+    /* Creates the inner white circle to make the ring effect */
+    content: '';
+    position: absolute;
+    width: 80px; 
+    height: 80px;
+    background: #fff;
+    border-radius: 50%;
+}
+.progress-value { font-size: 22px; font-weight: 600; color: #1d1d1d; z-index: 1; }
+.progress-label { font-size: 14px; color: #555; }
+
+.empty-state-message {
+    text-align: center;
+    color: #888;
+    padding: 30px 10px;
+    font-size: 15px;
+}
+
+/* Responsive Dashboard Grid */
+@media (max-width: 992px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+/* ------------------------------------------- */
+/* NAVIGATION FIX (Nav A) */
+/* ------------------------------------------- */
+nav a {
+    text-decoration: none;
+    /* This must be set to FLEX to center the text */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: #f3f4f6; 
+    color: #1d1d1d;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* Active Link Style (Dashboard) */
+nav a.active {
+    background-color: #c6a664; /* Gold color */
+    color: #ffffff; /* White text */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------------------- */
+/* DASHBOARD SECTION STYLES */
+/* ------------------------------------------- */
+.dashboard {
+    padding: 80px 20px;
+    background-color: #f8f9fa; /* Light background for dashboard section */
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+/* Progress Circles */
+.progress-items { display: flex; justify-content: space-around; text-align: center; }
+.progress-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Generates the colored arc based on the --progress variable (0%) */
+    background: conic-gradient(var(--color) calc(var(--progress) * 1%), #ebebeb 0); 
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+}
+.progress-circle.static { 
+    /* Static circles (Certificates/Hours) have a solid border */
+    background: none; 
+    border: 3px solid #E1D6C4; 
+} 
+.progress-circle::before { 
+    /* Inner white mask for the ring effect */
+    content: '';
+    position: absolute;
+    width: 80px; 
+    height: 80px;
+    background: #fff;
+    border-radius: 50%;
+}
+.progress-value { z-index: 1; } 
+/* --- New Styles for Dynamically Populated Dashboard Lists (To be added to style.css) --- */
+
+.card ul {
+    list-style: none; /* Remove default bullet points */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: -10px; /* Adjust vertical spacing */
+}
+
+.card ul li {
+    padding: 12px 15px;
+    background-color: #fcfcfc; /* Light background for item separation */
+    border-radius: 8px;
+    font-size: 15px;
+    color: #1d1d1d; /* Dark text */
+    display: flex;
+    align-items: center;
+    
+    /* A gold accent line on the left */
+    border-left: 4px solid var(--gold); 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.card ul li i.fas {
+    /* Styles for the Font Awesome icons (trophy, book, calendar) */
+    font-size: 1.1em;
+    color: var(--gold); /* Gold icon color */
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.card ul li span {
+    /* Used for dates/small text, aligning to the right */
+    margin-left: auto;
+    font-size: 0.9em;
+    color: #888;
+}

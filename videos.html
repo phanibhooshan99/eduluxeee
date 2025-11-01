@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Videos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+   
+   <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="videos.html" class="active">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+
+    <main>
+        <section class="video-hub">
+            <h2>Video Learning Hub</h2>
+            <p class="section-subtitle">Immerse yourself in high-definition lectures and curated playlists</p>
+        
+            <div class="hub-container" data-aos="fade-up">
+        
+                <div class="video-player">
+                    <iframe 
+                        width="100%" 
+                        height="auto" 
+                        src="eight pic.jpg" 
+                        title="A new learning way" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen
+                        style="aspect-ratio: 16 / 9; border-radius: 17px;"
+                    ></iframe>
+                </div>
+        
+                <div class="video-playlist">
+                    <a href="https://www.youtube.com/watch?v=ysEN5RaKOlA" class="playlist-item active" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=200&q=80" alt="Web development thumbnail">
+                        <div class="item-details">
+                            <h4>Introduction to Web Development</h4>
+                            <span>45 min &bull; 12 lessons</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.youtube.com/watch?v=5YDVJaItmaY" class="playlist-item" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?auto=format&fit=crop&w=200&q=80" alt="Advanced CSS thumbnail">
+                        <div class="item-details">
+                            <h4>Advanced CSS Techniques</h4>
+                            <span>32 min &bull; 8 lessons</span>
+                        </div>
+                    </a>
+        
+                    <a href="https://www.youtube.com/watch?v=TG6XSFeOT3g" class="playlist-item" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?auto=format&fit=crop&w=200&q=80" alt="JavaScript thumbnail">
+                        <div class="item-details">
+                            <h4>JavaScript Fundamentals</h4>
+                            <span>1h 15m &bull; 15 lessons</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init();</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Find the button and the icon using the IDs we added
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+
+            // --- SIMULATION: Is the user logged in? ---
+            // We'll pretend the user is NOT logged in by default.
+            // Later, this can be replaced with real login logic.
+            const isUserLoggedIn = false;
+
+            if (isUserLoggedIn) {
+                // IF LOGGED IN: Hide "Get Started" and show Profile Icon.
+                getStartedBtn.classList.add('hidden');
+                userProfileIcon.classList.remove('hidden');
+            } else {
+                // IF NOT LOGGED IN: Show "Get Started" and hide Profile Icon.
+                getStartedBtn.classList.remove('hidden');
+                userProfileIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

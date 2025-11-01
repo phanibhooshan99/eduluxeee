@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+</head>
+<body>
+
+    
+    <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html">Resources</a>
+            <a href="videos.html" >Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+    <main>
+ <section class="dashboard" id="dashboard">
+ <h2>Student Dashboard</h2>
+<p class="section-subtitle">Track your learning journey with detailed analytics</p>
+ <div class="dashboard-grid" data-aos="fade-up">
+<div class="card progress-card">
+ <h3>Your Progress</h3>
+ <div class="progress-items">
+ <div class="progress-item">
+    <div class="progress-circle" id="course-completion-circle" style="--progress: 0; --color: #c6a664;">
+        <span class="progress-value">0%</span>
+    </div>
+    <span class="progress-label">Course Completion</span>
+ </div>
+ <div class="progress-item">
+    <div class="progress-circle static" style="--color: var(--primary-color);">
+        <span class="progress-value" id="certificates-value">0</span>
+    </div>
+    <span class="progress-label">Certificates Earned</span>
+ </div>
+ <div class="progress-item">
+    <div class="progress-circle static" style="--color: #28a745;">
+        <span class="progress-value" id="study-hours-value">0h</span>
+    </div>
+    <span class="progress-label">Study Hours</span>
+ </div>
+ </div>
+</div>
+ <div class="card achievements-card">
+<h3>Recent Achievements</h3>
+ <p class="empty-state-message" id="achievements-empty-state">Start a course to earn your first achievement!</p>
+ </div>
+<div class="card enrolled-courses-card">
+ <h3>Enrolled Courses</h3>
+ <p class="empty-state-message" id="courses-empty-state">You are not enrolled in any courses yet. <a href="courses.html">Explore the catalog</a> to get started.</p>
+ </div>
+ <div class="card deadlines-card">
+ <h3>Upcoming Deadlines</h3>
+ <p class="empty-state-message" id="deadlines-empty-state">No upcoming deadlines.</p>
+ </div>
+ </div>
+ </section>
+ </main>
+    
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Initialize the AOS library so your cards (data-aos="fade-up") appear
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- 1. Dashboard Data (PLACEHOLDER DATA) ---
+        // Replace this object with a fetch call to your backend API in a real application
+        const userData = {
+            progress: 0, // Course Completion Percentage (0-100)
+            certificates: 0,
+            studyHours: 0, 
+            recentAchievements: [
+                { name: "First Course ", date: "Oct 28, 2025" },
+                { name: "40 Hour Milestone", date: "Oct 20, 2025" },
+                { name: "Perfect Practice Score", date: "Oct 15, 2025" }
+            ],
+            enrolledCourses: [
+                { name: "Advanced Web Development", progress: 0 },
+                { name: "Data Science Fundamentals", progress: 0 },
+                { name: "Introduction to Calculus", progress: 0 }
+            ],
+            upcomingDeadlines: [
+                { name: "Web Dev Project Submission", date: "Nov 15, 2025" },
+                { name: "DSA Quiz (Chapter 3)", date: "Nov 5, 2025" }
+            ]
+        };
+
+        // --- 2. Function to Update Progress Circles ---
+        function updateProgressCircles(data) {
+            // 1. Course Completion Circle
+            const progressCircle = document.getElementById('course-completion-circle');
+            const progressValue = progressCircle.querySelector('.progress-value');
+            
+            // Set the CSS variable and text content for the animated circle
+            progressCircle.style.setProperty('--progress', data.progress);
+            progressValue.textContent = `${data.progress}%`;
+
+            // 2. Certificates Earned (Static Circle)
+            document.getElementById('certificates-value').textContent = data.certificates;
+
+            // 3. Study Hours (Static Circle)
+            document.getElementById('study-hours-value').textContent = `${data.studyHours}h`;
+        }
+
+        // --- 3. Function to Populate Other Cards ---
+        function populateDashboardCards(data) {
+            // A. Recent Achievements Card
+            const achievementsCard = document.querySelector('.achievements-card');
+            const achievementsEmptyState = document.getElementById('achievements-empty-state');
+
+            if (data.recentAchievements.length > 0) {
+                achievementsEmptyState.style.display = 'none';
+                let listHTML = '<ul>';
+                data.recentAchievements.forEach(ach => {
+                    listHTML += `<li><i class="fas fa-trophy"></i> <strong>${ach.name}</strong> <span style="font-size: 0.85em; color: var(--secondary-color); margin-left: auto;">${ach.date}</span></li>`;
+                });
+                listHTML += '</ul>';
+                // Append the list directly after the h3
+                achievementsCard.insertAdjacentHTML('beforeend', listHTML); 
+            }
+
+            // B. Enrolled Courses Card
+            const enrolledCard = document.querySelector('.enrolled-courses-card');
+            const coursesEmptyState = document.getElementById('courses-empty-state');
+            
+            if (data.enrolledCourses.length > 0) {
+                coursesEmptyState.style.display = 'none';
+                let listHTML = '<ul>';
+                data.enrolledCourses.forEach(course => {
+                    listHTML += `<li><i class="fas fa-book-open"></i> ${course.name} <strong style="margin-left: auto; color: var(--primary-color);">${course.progress}%</strong></li>`;
+                });
+                listHTML += '</ul>';
+                enrolledCard.insertAdjacentHTML('beforeend', listHTML);
+            }
+
+            // C. Upcoming Deadlines Card
+            const deadlinesCard = document.querySelector('.deadlines-card');
+            const deadlinesEmptyState = document.getElementById('deadlines-empty-state');
+            
+            if (data.upcomingDeadlines.length > 0) {
+                deadlinesEmptyState.style.display = 'none';
+                let listHTML = '<ul>';
+                data.upcomingDeadlines.forEach(deadline => {
+                    listHTML += `<li><i class="fas fa-calendar-alt"></i> <strong>${deadline.date}</strong>: ${deadline.name}</li>`;
+                });
+                listHTML += '</ul>';
+                deadlinesCard.insertAdjacentHTML('beforeend', listHTML);
+            }
+        }
+
+        // --- 4. Initialization on Page Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgressCircles(userData);
+            populateDashboardCards(userData);
+        });
+    </script>
+    
+    </body>
+</html>

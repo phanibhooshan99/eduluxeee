@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Books Library - EduLuxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="resources.html" class="active">Resources</a> <a href="videos.html">Videos</a></a>
+            <a href="videos.html">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+
+    <main>
+        <section class="ebooks-section" data-aos="fade-up">
+            <h1>Our Premium E-Books Library</h1>
+            <p class="subtitle">Dive into our extensive collection of digital books covering various subjects. Expand your knowledge at your own pace.</p>
+
+            <div class="ebooks-grid">
+                
+                <div class="ebook-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Book Cover 1">
+                    <div class="ebook-card-content">
+                        <h3>The Future of AI: Beyond Automation</h3>
+                        <p class="author">By Dr. Evelyn Reed</p>
+                        <a href="downloads/ai-ml-deep-learning.pdf" class="download-btn" target="_blank" download>Download</a>
+                    </div>
+                </div>
+
+                <div class="ebook-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="ten one.jpeg" alt="Book Cover 2">
+                    <div class="ebook-card-content">
+                        <h3>Mastering Modern Web Development</h3>
+                        <p class="author">By Alex Chang</p>
+                        <a href="downloads/YOUR_EBOOK_FILE_NAME_2.pdf" class="download-btn" target="_blank" download>Download</a>
+                    </div>
+                </div>
+
+                <div class="ebook-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="11 on.jpeg" alt="Book Cover 3">
+                    <div class="ebook-card-content">
+                        <h3>The Entrepreneurial Mindset</h3>
+                        <p class="author">By Sophia Garcia</p>
+                        <a href="downloads/YOUR_EBOOK_FILE_NAME_3.pdf" class="download-btn" target="_blank" download>Download</a>
+                    </div>
+                </div>
+
+                <div class="ebook-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="12 one.png" alt="Book Cover 4">
+                    <div class="ebook-card-content">
+                        <h3>Introduction to Data Science</h3>
+                        <p class="author">By Dr. Ben Carter</p>
+                        <a href="downloads/YOUR_EBOOK_FILE_NAME_4.pdf" class="download-btn" target="_blank" download>Download</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init();</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+            const isUserLoggedIn = false;
+            if (isUserLoggedIn) {
+                getStartedBtn.classList.add('hidden');
+                userProfileIcon.classList.remove('hidden');
+            } else {
+                getStartedBtn.classList.remove('hidden');
+                userProfileIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

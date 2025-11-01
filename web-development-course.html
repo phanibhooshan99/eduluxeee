@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Bootcamp - EduLuxe</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    
+   <header class="animated-bg-container" id="header-container">
+    <div id="header-particles" class="particles-canvas"></div> 
+    <div class="header-content"> <div class="header-logo-container">
+            <img src="crystal-core-logo.png" alt="EduLuxe Logo">
+            <div class="logo">EduLuxe</div>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html"class="active">Courses</a> 
+            <a href="resources.html">Resources</a>
+            <a href="videos.html">Videos</a>
+            <a href="practice.html">Practice</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="login.html" class="btn" id="get-started-btn">Get Started</a>
+            <a href="dashboard.html" class="user-profile" id="user-profile-icon"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div> </header>
+    <main>
+        <section class="course-hero">
+            <span class="category">TECHNOLOGY</span>
+            <h1>Web Development Bootcamp</h1>
+            <p>Go from beginner to expert in 6 months. Learn to build responsive, full-stack web applications with hands-on projects and expert mentorship.</p>
+            <a href="#" class="enroll-btn">Enroll Now for ₹2000</a>
+        </section>
+    
+        <div class="course-main-content">
+            <div class="course-details">
+                <h2>About this Course</h2>
+                <p>This bootcamp is designed to get you job-ready. You'll master HTML, CSS, JavaScript, Node.js, and React through a project-based curriculum. By the end, you'll have a portfolio of real-world applications to show to potential employers.</p>
+                
+                <h2>What You'll Learn</h2>
+                <ul class="curriculum-list">
+                    <li class="curriculum-item"><span class="curriculum-item-icon">✓</span><span>Build beautiful, responsive websites with HTML5 and CSS3.</span></li>
+                    <li class="curriculum-item"><span class="curriculum-item-icon">✓</span><span>Create interactive UIs with JavaScript and React.</span></li>
+                    <li class="curriculum-item"><span class="curriculum-item-icon">✓</span><span>Develop server-side applications with Node.js and Express.</span></li>
+                    <li class="curriculum-item"><span class="curriculum-item-icon">✓</span><span>Learn to work with databases and deploy your applications.</span></li>
+                </ul>
+            </div>
+    
+            <aside class="instructor-sidebar">
+                <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?auto-format&fit=crop&w=200&q=80" alt="Instructor John Doe">
+                <h3>John Doe</h3>
+                <p class="title">Lead Full-Stack Instructor</p>
+                <p>John is a senior software engineer with over 10 years of experience building applications for top tech companies.</p>
+            </aside>
+        </div>
+    </main>
+    
+    <footer class="animated-bg-container" id="footer-container">
+    <div id="footer-particles" class="particles-canvas"></div> 
+    <div class="footer-content-wrapper" data-aos="fade-up"> <div class="footer-column"><h3>EduLuxe</h3><p>Transforming your future with elite online education.</p></div>
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li><li><a href="dashboard.html">Dashboard</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul><li><a href="mailto:support@eduluxe.com">support@eduluxe.com</a></li><li><a href="contact.html">Help Center</a></li></ul>
+        </div>
+    </div> <div class="footer-bottom"><p>&copy; 2025 EduLuxe. All Rights Reserved.</p></div>
+</footer>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const userProfileIcon = document.getElementById('user-profile-icon');
+            const isUserLoggedIn = false; // Change to true to simulate login
+
+            if (isUserLoggedIn) {
+                getStartedBtn.classList.add('hidden');
+                userProfileIcon.classList.remove('hidden');
+            } else {
+                getStartedBtn.classList.remove('hidden');
+                userProfileIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

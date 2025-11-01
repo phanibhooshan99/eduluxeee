@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLuxe - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="login-page-container">
+
+        <div class="login-visual-panel">
+            <i class="fas fa-graduation-cap" style="font-size: 60px; margin-bottom: 20px;"></i>
+            <h2>Your Journey Back to Learning Starts Now.</h2>
+            <p>Access your personalized dashboard, courses, and progress trackers with just one click. We missed you!</p>
+        </div>
+
+        <div class="login-form-panel">
+            <div class="login-card-interactive">
+                
+                <h1>EduLuxe</h1>
+                <h2>Welcome Back</h2>
+
+                <form action="index.html" method="POST">
+                    <div class="form-group-interactive">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group-interactive">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-login-interactive">Sign In</button>
+                </form>
+                
+                <div class="signup-link-interactive">
+                    Don't have an account? <a href="signup.html">Sign Up</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    const savedEmail = localStorage.getItem('userEmail');
+    const savedPassword = localStorage.getItem('userPassword');
+
+    if (email === savedEmail && password === savedPassword) {
+        localStorage.setItem('isLoggedIn', 'true');
+        alert("Login successful! Redirecting to home...");
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid email or password!");
+    }
+});
+
+</script>
+
+</body>
+</html>
